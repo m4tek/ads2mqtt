@@ -205,3 +205,13 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# Local PLC configs (keep example.toml tracked)
+*.toml
+!example.toml
+
+# Python virtualenv & cache
+venv/
+.venv/
+__pycache__/
+*.py[cod]

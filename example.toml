@@ -1,11 +1,13 @@
 [main]
 plc_host = "192.168.100.100"
-plc_port = "801"
+plc_port = 801            # optional; defaults to TwinCAT 2 runtime #1 (801)
 mqtt_host = "172.17.0.1"
-plc_timeout = 5000 # in milliseconds
-cycle_time = 100 # in miliseconds
-max_delay = 100 # in miliseconds
+plc_timeout = 5000        # in milliseconds
+cycle_time = 500          # default ADS notification cycle time (ms)
+max_delay = 500           # default ADS notification max delay (ms)
 
 [from_ads]
-"MAIN.dInputBool" = { length = "PLCTYPE_BOOL", trans_mode = "ADSTRANS_SERVERONCHA" }
-"MAIN.nVarInteger" = { length = "PLCTYPE_INT", trans_mode = "ADSTRANS_SERVERCYCLE", cycle_time = 5000}
+# Data types and byte sizes (including STRING(N)) are auto-resolved from the PLC
+"MAIN.dInputBool"   = { trans_mode = "ADSTRANS_SERVERONCHA" }
+"MAIN.nVarInteger"  = { trans_mode = "ADSTRANS_SERVERCYCLE", cycle_time = 5000 }
+"MAIN.Blind1.sHaState" = { trans_mode = "ADSTRANS_SERVERONCHA", cycle_time = 250, max_delay = 250 }

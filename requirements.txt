@@ -1,0 +1,3 @@
+pyads>=3.5.0
+paho-mqtt>=2.0.0
+config-library
